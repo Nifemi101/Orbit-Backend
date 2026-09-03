@@ -56,4 +56,4 @@ export const instagramOAuth: SocialOAuth = {
         };
     }
 
-}
+};
