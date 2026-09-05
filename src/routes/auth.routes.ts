@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { pool } from "../db.js";
 const router = Router();
 import { instagramOAuth } from "../integrations/instagram/instagram.oauth.js";
 
@@ -13,6 +14,23 @@ router.get("/instagram/callback", async (req, res) => {
 
     const exchangedToken = await instagramOAuth.exchangeCode(code);
     console.log("exchangedToken", exchangedToken);
+    try {
+        await pool.query(
+            `INSERT INTO social_accounts (user_id, platform, platform_account_id, access_token, token_expires_at)
+       VALUES ($1, $2, $3, $4, $5)`,
+            [
+                "01a0732b-4871-7507-ba7c-708ad6604448",
+                "instagram",
+                exchangedToken.platformAccountId,
+                exchangedToken.accessToken,
+                exchangedToken.expiresAt,
+            ]
+        );
+        res.json({ status: "connected" });
+    } catch (error) {
+        console.error("Error saving token to database:", error);
+        res.status(500).json({ error: "Internal Server Error" });
+    }
 })
 
 export default router;

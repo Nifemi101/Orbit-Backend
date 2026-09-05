@@ -35,6 +35,7 @@ export const instagramOAuth: SocialOAuth = {
         return {
             accessToken: userData.access_token,
             expiresAt: new Date(Date.now() + userData.expires_in * 1000),
+            platformAccountId: data.user_id,
         }
     },
 
