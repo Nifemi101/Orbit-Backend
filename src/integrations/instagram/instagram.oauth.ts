@@ -22,7 +22,6 @@ export const instagramOAuth: SocialOAuth = {
             }),
         })
         const data = await response.json()
-        console.log(data)
         const params = new URLSearchParams({
             grant_type: "ig_exchange_token",
             client_secret: process.env.INSTAGRAM_APP_SECRET as string,
