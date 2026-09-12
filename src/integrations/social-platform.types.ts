@@ -4,9 +4,9 @@ export interface Token {
   platformAccountId?: string;
 }
 
-export interface SocialOAuth{
-    getAuthorizationUrl():string;
-    exchangeCode(code: string): Promise<Token>;
-    refreshToken(token: Token): Promise<Token>;
+export interface SocialOAuth {
+  getAuthorizationUrl(state: string): string;
+  exchangeCode(code: string): Promise<Token>;
+  refreshToken(token: Token): Promise<Token>;
 }
 

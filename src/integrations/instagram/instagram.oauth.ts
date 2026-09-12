@@ -1,12 +1,13 @@
 import type { SocialOAuth } from "../social-platform.types.js"
 
 export const instagramOAuth: SocialOAuth = {
-    getAuthorizationUrl: () => {
+    getAuthorizationUrl: (state: string) => {
         const params = new URLSearchParams({
             client_id: process.env.INSTAGRAM_APP_ID as string,
             redirect_uri: process.env.INSTAGRAM_REDIRECT_URI as string,
             response_type: "code",
-            scope: "instagram_business_basic,instagram_business_manage_comments,instagram_business_manage_messages"
+            scope: "instagram_business_basic,instagram_business_manage_comments,instagram_business_manage_messages",
+            state: state
         })
         return `https://www.instagram.com/oauth/authorize?${params.toString()}`
     },

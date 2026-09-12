@@ -1,12 +1,13 @@
 import type { SocialOAuth } from "../social-platform.types.js"
 import { jwtDecode } from "jwt-decode";
 export const linkedinOAuth: SocialOAuth = {
-    getAuthorizationUrl: () => {
+    getAuthorizationUrl: (state: string) => {
         const params = new URLSearchParams({
             client_id: process.env.LINKEDIN_CLIENT_ID as string,
             redirect_uri: process.env.LINKEDIN_REDIRECT_URI as string,
             response_type: "code",
-            scope: "openid profile email w_member_social"
+            scope: "openid profile email w_member_social",
+            state: state
         })
         return `https://www.linkedin.com/oauth/v2/authorization?${params.toString()}`
     },
