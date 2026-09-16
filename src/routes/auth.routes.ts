@@ -2,16 +2,26 @@ import { Router } from "express";
 import { pool } from "../db.js";
 import { instagramOAuth } from "../integrations/instagram/instagram.oauth.js";
 import { linkedinOAuth } from "../integrations/linkedin/linkedin.oauth.js";
+import crypto from "crypto";
 
 const router = Router();
 
 router.get("/instagram", (req, res) => {
-  const url = instagramOAuth.getAuthorizationUrl();
+  const state = crypto.randomBytes(32).toString("hex");
+  res.cookie("oauth_state", state);
+  const url = instagramOAuth.getAuthorizationUrl(state);
   res.redirect(url);
 });
 
 router.get("/instagram/callback", async (req, res) => {
   const code = req.query.code as string;
+  const returnedState = req.query.state as string;
+  const cookieState = req.cookies.oauth_state;
+
+  if (returnedState !== cookieState) {
+    res.status(403).json({ error: "Invalid state parameter" });
+    return;
+  }
 
   const exchangedToken = await instagramOAuth.exchangeCode(code);
 
@@ -39,12 +49,22 @@ router.get("/instagram/callback", async (req, res) => {
 });
 
 router.get("/linkedin", (req, res) => {
-  const url = linkedinOAuth.getAuthorizationUrl();
+  const state = crypto.randomBytes(32).toString("hex");
+  res.cookie("oauth_state", state);
+  const url = linkedinOAuth.getAuthorizationUrl(state);
   res.redirect(url);
 })
 
 router.get("/linkedin/callback", async (req, res) => {
   const code = req.query.code as string;
+  const returnedState = req.query.state as string;
+  const cookieState = req.cookies.oauth_state;
+
+  if (returnedState !== cookieState) {
+    res.status(403).json({ error: "Invalid state parameter" });
+    return;
+  }
+
   const exchangedToken = await linkedinOAuth.exchangeCode(code)
 
   try {

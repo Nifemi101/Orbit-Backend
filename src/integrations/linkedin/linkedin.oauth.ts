@@ -35,4 +35,4 @@ export const linkedinOAuth: SocialOAuth = {
         throw new Error("LinkedIn does not support refresh tokens. Please re-authenticate to obtain a new access token.");
         
     }
-}
+};
